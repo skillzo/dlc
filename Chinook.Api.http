@@ -1,0 +1,6 @@
+@Chinook.Api_HostAddress = http://localhost:5183
+
+GET {{Chinook.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
