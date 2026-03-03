@@ -40,3 +40,10 @@ public class GetTracksDto : BaseGetParams
 {
     public int? Duration { get; set; }
 }
+
+
+
+public class UpdateTrackDto
+{
+    public string Name { get; set; }
+}

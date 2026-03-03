@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Chinook.Api.Dtos;
 
 public class AlbumDto
@@ -15,6 +17,8 @@ public class GetAlbumParams : BaseGetParams
     public int? ArtistId { get; set; }
 
     public int? Duration { get; set; }
+    public bool IncludeTracks { get; set; } = false;
+
 }
 
 
@@ -25,4 +29,14 @@ public class GetAlbumDto
     public string Title { get; set; } = null!;
 
     public string ArtistName { get; set; } = null!;
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<TracKAlbumkDto>? Tracks { get; set; }
+
+}
+
+
+public class TracKAlbumkDto
+{
+    public string? Name { get; set; }
 }
